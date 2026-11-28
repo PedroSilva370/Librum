@@ -14,7 +14,6 @@ caminho_imagem = None
 Scrollbar_livros = None
 font_text = "Georgia"
 cor_principal = "#0f4bbb"
-# "#6495ed"
 
 app.title("Librum")
 largura = 1450
@@ -58,7 +57,7 @@ def abrir_popcad():
 
     popup_cadastrar = CTkToplevel(app)
     popup_cadastrar.title("Cadastrar")
-    popup_cadastrar.geometry("550x450")
+    popup_cadastrar.geometry("475x500")
     popup_cadastrar.resizable(False, False)
     popup_cadastrar.grab_set()
 
@@ -152,21 +151,26 @@ def abrir_autenticador():
 
     popup_autenticar = CTkToplevel(app)
     popup_autenticar.title("Autenticador")
-    popup_autenticar.geometry("400x450")
+    largura_popau = 400
+    altura_popau = 450
+    x = (app.winfo_screenwidth() - largura_popau) // 2
+    y = (app.winfo_screenheight() - altura_popau) // 2
+    popup_autenticar.geometry(f"{largura_popau}x{altura_popau}+{x}+{y}")
     popup_autenticar.resizable(False, False)
     popup_autenticar.grab_set()
 
-    CTkLabel(popup_autenticar, text="Autenticador Requerida", font=(font_text, 22, "bold")).pack(pady=15)
+    CTkLabel(popup_autenticar, text="Autenticador Requerida", font=(font_text, 23, "bold")).pack(pady=25)
 
-    imagem_usuario = CTkImage(light_image=Image.open("assets/icone_usuario3.png"), dark_image=Image.open("assets/icone_usuario3.png"), size=(90, 90))
-    user_image = CTkLabel(popup_autenticar, text="", image=imagem_usuario, width=65, height=65, fg_color="transparent")
+    imagem_usuario = CTkImage(light_image=Image.open("assets/icone_usuario3.png"), dark_image=Image.open("assets/icone_usuario3.png"), size=(100, 100))
+    user_image = CTkLabel(popup_autenticar, text="", image=imagem_usuario, width=85, height=85, fg_color="transparent")
     user_image.pack()
 
-    CTkLabel(popup_autenticar, text="Coloque a senha de permição", font=("Arial", 15), text_color="#7C7C7C").pack(pady=5)
-    entrada_senha = CTkEntry(popup_autenticar, placeholder_text="Senha de Verificação", width=200, height=30)
+    CTkLabel(popup_autenticar, text="Coloque a senha de permição", font=("Arial", 15), text_color="#7C7C7C").pack(pady=15)
+    entrada_senha = CTkEntry(popup_autenticar, placeholder_text="Senha de Verificação", width=220, height=28)
     entrada_senha.pack()
 
-    CTkButton(popup_autenticar, text="Cancelar", font=("Arial", 15), command=popup_autenticar.destroy).pack(side="left", anchor="s", pady=20, padx=20)
+    CTkButton(popup_autenticar, text="Cancelar", fg_color=cor_principal, corner_radius=15, width=175, font=("Arial", 15), command=popup_autenticar.destroy).pack(side="left", anchor="s", pady=20, padx=20)
+    CTkButton(popup_autenticar, text="Autenticar", fg_color=cor_principal, corner_radius=15, width=175,  font=("Arial", 15)).pack(side="right", anchor="s", pady=20, padx=20)
 
 def abrir_livro(id_livro):
     busca = listar_livro_por_id(id_livro)
@@ -207,7 +211,7 @@ def abrir_livro(id_livro):
     label_imagem.pack(fill="both", expand=True)
     label_imagem.image = imagem_ctk
 
-    btn_editar = CTkButton(frame_livro, text="Editar Livro", font=("Arial", 15), command=abrir_autenticador, width=175, fg_color=cor_principal)
+    btn_editar = CTkButton(frame_livro, text="Editar Livro", corner_radius=15, font=("Arial", 15), command=abrir_autenticador, width=175, fg_color=cor_principal)
     btn_editar.pack()
 
 frame_inicio.pack(fill="both", expand=True)
