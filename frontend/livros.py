@@ -10,6 +10,7 @@ from io import BytesIO
 app = CTk()
 popup_cadastrar = None
 popup_autenticar = None
+popup_editar = None
 caminho_imagem = None
 Scrollbar_livros = None
 font_text = "Georgia"
@@ -138,7 +139,28 @@ Scrollbar_livros = CTkScrollableFrame(frame_inicio, width=950, height=175, corne
 Scrollbar_livros.pack(fill="x", padx=5, pady=5)
 aplicar_livro()
 
-def abrir_autenticador():
+def abrir_editor():
+    global popup_editar
+
+    if popup_editar is not None:
+        try:
+            if popup_editar.winfo_exists():
+                popup_editar.focus_force()
+                return
+        except:
+            popup_editar = None
+
+    popup_editar = CTkToplevel(app)
+    popup_editar.title("Editor")
+    largura_poped = 400
+    altura_poped = 450
+    x = (app.winfo_screenwidth() - largura_poped) // 2
+    y = (app.winfo_screenheight() - altura_poped) // 2
+    popup_editar.geometry(f"{largura_poped}x{altura_poped}+{x}+{y}")
+    popup_editar.resizable(False, False)
+    popup_editar.grab_set()
+
+def abrir_autenticador(abrir_proximo):
     global popup_autenticar
 
     if popup_autenticar is not None:
@@ -159,7 +181,7 @@ def abrir_autenticador():
     popup_autenticar.resizable(False, False)
     popup_autenticar.grab_set()
 
-    CTkLabel(popup_autenticar, text="Autenticador Requerida", font=(font_text, 23, "bold")).pack(pady=25)
+    CTkLabel(popup_autenticar, text="Autenticação Requerida", font=(font_text, 23, "bold")).pack(pady=25)
 
     imagem_usuario = CTkImage(light_image=Image.open("assets/icone_usuario3.png"), dark_image=Image.open("assets/icone_usuario3.png"), size=(100, 100))
     user_image = CTkLabel(popup_autenticar, text="", image=imagem_usuario, width=85, height=85, fg_color="transparent")
@@ -169,8 +191,22 @@ def abrir_autenticador():
     entrada_senha = CTkEntry(popup_autenticar, placeholder_text="Senha de Verificação", width=220, height=28)
     entrada_senha.pack()
 
-    CTkButton(popup_autenticar, text="Cancelar", fg_color=cor_principal, corner_radius=15, width=175, font=("Arial", 15), command=popup_autenticar.destroy).pack(side="left", anchor="s", pady=20, padx=20)
-    CTkButton(popup_autenticar, text="Autenticar", fg_color=cor_principal, corner_radius=15, width=175,  font=("Arial", 15)).pack(side="right", anchor="s", pady=20, padx=20)
+    def fechar_popupau():
+        global popup_autenticar
+        popup_autenticar.destroy()
+
+    def pegar_senha():
+        senha_user = entrada_senha.get()
+
+        resultado = autenticacao(senha_user)
+        if resultado:
+            fechar_popupau()
+            abrir_proximo()
+        else:
+            messagebox.showerror("Erro", "Senha inválida!")
+
+    CTkButton(popup_autenticar, text="Cancelar", fg_color=cor_principal, corner_radius=15, width=165, font=("Arial", 15), command=popup_autenticar.destroy).pack(side="left", anchor="s", pady=20, padx=20)
+    CTkButton(popup_autenticar, text="Autenticar", fg_color=cor_principal, corner_radius=15, width=165, command=pegar_senha,  font=("Arial", 15)).pack(side="right", anchor="s", pady=20, padx=20)
 
 def abrir_livro(id_livro):
     busca = listar_livro_por_id(id_livro)
@@ -211,7 +247,7 @@ def abrir_livro(id_livro):
     label_imagem.pack(fill="both", expand=True)
     label_imagem.image = imagem_ctk
 
-    btn_editar = CTkButton(frame_livro, text="Editar Livro", corner_radius=15, font=("Arial", 15), command=abrir_autenticador, width=175, fg_color=cor_principal)
+    btn_editar = CTkButton(frame_livro, text="Editar Livro", corner_radius=15, font=("Arial", 15), command=lambda: abrir_autenticador(abrir_editor), width=175, fg_color=cor_principal)
     btn_editar.pack()
 
 frame_inicio.pack(fill="both", expand=True)
